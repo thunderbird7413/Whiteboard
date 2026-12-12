@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - chalkdata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  app:
+    build: .
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/chalkline
+    ports:
+      - "8765:8765"
+    depends_on:
+      mongo:
+        condition: service_healthy
+volumes:
+  chalkdata:
