@@ -2,9 +2,7 @@
 
 A collaborative MERN whiteboard for planning a campus event, teaching a diagram, or sketching with a teammate. Several people can draw on the same board and watch strokes appear as they happen. The example in the recorded demo is a campus festival layout.
 
-## Run the judging demo
-
-**Windows release ZIP.** Extract the entire archive. With Node.js 22 and MongoDB Community Server installed, double-click `Start-Chalkline.cmd`. Open http://localhost:8765 and keep the console open. The release includes the built browser app and Node server. The launcher can start a local MongoDB instance on port 27865 and stores boards under `.local/boards`. To select another MongoDB binary, set `MONGOD_PATH` to its absolute path. To use an existing database, set `MONGODB_URI` instead.
+## Run the Project
 
 **Docker Compose.** With Docker Engine running, execute the following in the project directory. Open http://localhost:8765. The named volume holds MongoDB data across container restarts.
 
